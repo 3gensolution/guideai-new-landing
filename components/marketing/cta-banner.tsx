@@ -3,8 +3,8 @@ import { Container } from "./primitives";
 import { DASHBOARD_URL } from "@/lib/site";
 
 export function CtaBanner({
-  title = "Get more customers using your product",
-  description = "Start free with any of the four products, and add the rest when you're ready.",
+  title = "Make software easier to learn, for everyone who uses it.",
+  description = "Create reusable training, guides and demos for the people who use your software.",
 }: {
   title?: string;
   description?: string;
@@ -41,10 +41,10 @@ export function CtaBanner({
               Start free
             </Link>
             <Link
-              href="/pricing"
+              href="mailto:info@3guideai.com?subject=Book%20a%203Guide%20demo"
               className="inline-flex items-center justify-center rounded-xl border-2 border-white/40 px-9 py-4 text-base font-medium text-white transition hover:-translate-y-0.5 hover:bg-white/10"
             >
-              See pricing
+              Book a demo
             </Link>
           </div>
           <p className="relative mt-7 text-base text-purple-200">

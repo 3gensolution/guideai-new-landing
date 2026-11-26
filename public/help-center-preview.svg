@@ -1,0 +1,45 @@
+<svg width="1400" height="620" viewBox="0 0 1400 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="30" y1="20" x2="1350" y2="620" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D9E7F7"/>
+      <stop offset="0.46" stop-color="#EAE0F9"/>
+      <stop offset="1" stop-color="#D9E3D1"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%" filterUnits="objectBoundingBox">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#31324B" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <rect width="1400" height="620" rx="30" fill="url(#bg)"/>
+  <text x="64" y="78" fill="#6B38A7" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="3">HELP CENTER</text>
+  <g filter="url(#shadow)">
+    <rect x="150" y="112" width="1100" height="420" rx="22" fill="#FFFCF8"/>
+    <rect x="150" y="112" width="1100" height="62" rx="22" fill="white" stroke="#E6E1EA"/>
+    <rect x="184" y="130" width="24" height="24" rx="7" fill="#8B2CFF"/>
+    <path d="M191 148L197 136L203 148" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="224" y="150" fill="#20263D" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">3Guide Help Center</text>
+    <text x="1048" y="149" fill="#6B7287" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600">Guides</text>
+    <text x="1110" y="149" fill="#6B7287" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600">Support</text>
+    <rect x="150" y="174" width="1100" height="146" fill="#F1E9FF"/>
+    <text x="204" y="222" fill="#7D22F5" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="2">HELP CENTER</text>
+    <text x="204" y="262" fill="#151A35" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">How can we help?</text>
+    <rect x="204" y="277" width="440" height="28" rx="14" fill="white" stroke="#E0D3F5"/>
+    <circle cx="223" cy="291" r="5" stroke="#8B2CFF" stroke-width="1.7"/>
+    <path d="M227 295L232 299" stroke="#8B2CFF" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="245" y="296" fill="#9298A7" font-family="Arial, Helvetica, sans-serif" font-size="12">Search help articles</text>
+    <text x="204" y="365" fill="#151A35" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Browse topics</text>
+    <rect x="204" y="389" width="300" height="105" rx="13" fill="#FBFAF8" stroke="#E7E3ED"/>
+    <rect x="226" y="411" width="25" height="25" rx="8" fill="#F0E5FF"/>
+    <path d="M233 418H245M233 424H245M233 430H241" stroke="#8B2CFF" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="226" y="461" fill="#252B40" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">Getting started</text>
+    <text x="226" y="482" fill="#7A8498" font-family="Arial, Helvetica, sans-serif" font-size="11">12 articles  →</text>
+    <rect x="526" y="389" width="300" height="105" rx="13" fill="#FBFAF8" stroke="#E7E3ED"/>
+    <rect x="548" y="411" width="25" height="25" rx="8" fill="#F0E5FF"/>
+    <path d="M554 418H567V432H554V418ZM557 415V418M564 415V418M557 424H565" stroke="#8B2CFF" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="548" y="461" fill="#252B40" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">Product guides</text>
+    <text x="548" y="482" fill="#7A8498" font-family="Arial, Helvetica, sans-serif" font-size="11">18 articles  →</text>
+    <rect x="848" y="389" width="344" height="105" rx="13" fill="#F0E5FF"/>
+    <text x="875" y="422" fill="#7D22F5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing="1.5">ONE WORKFLOW</text>
+    <text x="875" y="450" fill="#151A35" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">Video · Document · Demo</text>
+    <text x="875" y="475" fill="#7D22F5" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700">All in one place  →</text>
+  </g>
+</svg>

@@ -1,6 +1,7 @@
 import {
   BarChart3,
   Bot,
+  // CircleHelp,
   Inbox,
   MonitorPlay,
   MousePointerClick,
@@ -70,6 +71,12 @@ export const PRODUCTS: Product[] = [
 
 /** Supporting tools that sit alongside the four products. */
 export const MORE_TOOLS = [
+  // {
+  //   name: "Help Center",
+  //   href: "/docs",
+  //   icon: CircleHelp,
+  //   tagline: "A branded home for documentation, video and interactive demos.",
+  // },
   {
     name: "Guide Studio",
     href: "/studio",

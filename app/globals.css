@@ -216,6 +216,15 @@ html.fx-ready [data-mask-reveal] {
   animation: marquee-x var(--marquee-duration, 38s) linear infinite;
 }
 
+@keyframes feature-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee {
     animation: none;

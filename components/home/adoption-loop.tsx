@@ -7,8 +7,8 @@ import { Container, Section } from "@/components/marketing/primitives";
 import { cn } from "@/lib/utils";
 
 /**
- * How the four products drive adoption together, in funnel order:
- * Guide Pro → Guidance → Assistant → Analytics → back into Guidance.
+ * How the four products help people move from first explanation to confident
+ * use: Guide Pro → Guidance → Assistant → Analytics.
  *
  * Expanding colour-block carousel (Freshworks-style). Collapsed stages are
  * narrow vertical slivers; the active one opens into a full editorial panel
@@ -20,36 +20,36 @@ import { cn } from "@/lib/utils";
 const stages = [
   {
     name: "Guide Pro",
-    pillar: "Attract",
-    outcome: "Prospects try your product before they buy",
+    pillar: "Show",
+    outcome: "Let people see the workflow before they commit",
     description:
-      "An interactive demo on your website turns curious visitors into leads.",
+      "Share interactive demos that explain your product without needing live access or another meeting.",
     stat: "01",
-    statLabel: "Visitor → lead",
+    statLabel: "Workflow → demo",
     href: "/guide-pro",
     bg: "#E8A54F",
     ink: "#2A1A05",
   },
   {
     name: "Guidance",
-    pillar: "Onboard",
-    outcome: "New users are walked through setup",
+    pillar: "Teach",
+    outcome: "Show the next step in the real product",
     description:
-      "Step-by-step help on the screen gets them to their first win, fast.",
+      "Walkthroughs, help hints and announcements appear where the work is happening.",
     stat: "02",
-    statLabel: "Sign-up → active user",
+    statLabel: "Next step → first win",
     href: "/guides",
     bg: "#E8603C",
     ink: "#2A0D05",
   },
   {
     name: "AI Assistant",
-    pillar: "Accelerate",
-    outcome: "Busy users just ask, and it's done",
+    pillar: "Support",
+    outcome: "Give people an answer when they need it",
     description:
-      "No tutorial needed for people who just want the result.",
+      "Answer questions in context, or help users complete the task when they would rather not learn the full process.",
     stat: "03",
-    statLabel: "Request → result",
+    statLabel: "Question → answer",
     href: "/assistant",
     bg: "#D6379B",
     ink: "#2A031B",
@@ -57,9 +57,9 @@ const stages = [
   {
     name: "Analytics",
     pillar: "Improve",
-    outcome: "You see where people still get stuck",
+    outcome: "See where people still get stuck",
     description:
-      "3Guide suggests a fix, and shows you whether it worked. Then the loop starts again.",
+      "Find drop-offs, repeated questions and failed workflows, then measure whether your next fix helped.",
     stat: "04",
     statLabel: "Problem → proven fix",
     href: "/analytics",
@@ -80,16 +80,17 @@ export function AdoptionLoop() {
         >
           <div className="max-w-3xl">
             <p className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-purple-600">
-              How they work together
+              Across the learning journey
             </p>
             <h2 className="font-display mt-5 text-balance text-section text-slate-900">
-              From first visit{" "}
-              <span className="text-purple-600">to loyal customer.</span>
+              From first explanation{" "}
+              <span className="text-purple-600">to confident user.</span>
             </h2>
           </div>
           <p className="max-w-md text-base leading-relaxed text-slate-600">
-            Each product picks up where the last one leaves off, so customers
-            keep moving forward instead of getting stuck.
+            Use the pieces you need: show people how the software works, teach
+            the workflow, answer questions in context, and learn where the
+            experience still needs work.
           </p>
         </div>
 

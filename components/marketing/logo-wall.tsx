@@ -1,47 +1,106 @@
+"use client";
+
+import "@splidejs/react-splide/css/core";
+import { Splide, SplideSlide } from "@splidejs/react-splide";
+import { AutoScroll } from "@splidejs/splide-extension-auto-scroll";
+import Image from "next/image";
 import { Container } from "./primitives";
 
 /* ------------------------------------------------------------------ */
-/* Logo wall — social proof strip.                                     */
+/* Logo wall — software examples strip.                                */
 /*                                                                     */
-/* PLACEHOLDER CONTENT: `logos` holds wordmark text stubs until real   */
-/* customer logo files are supplied. To go live, drop logo images into */
-/* /public and swap each entry for an <Image>. Do NOT add fabricated   */
-/* customer counts or ratings here — only real proof.                  */
+/* These are examples of software teams can document and teach with     */
+/* 3Guide. They are not customer logos or claims of formal integration. */
 /* ------------------------------------------------------------------ */
 
 const logos = [
-  "Northwind",
-  "Acme Cloud",
-  "Lumen",
-  "Payflow",
-  "Servio",
-  "Cadence",
+  { name: "AWS", src: "/logos/aws.svg" },
+  { name: "Google", src: "/logos/google.svg" },
+  { name: "Jira", src: "/logos/jira.svg" },
+  { name: "HubSpot", src: "/logos/hubspot.svg" },
+  { name: "Salesforce", src: "/logos/salesforce.svg" },
+  { name: "QuickBooks", src: "/logos/quickbooks.svg" },
+  { name: "Sage", src: "/logos/sage.svg" },
+  { name: "Odoo", src: "/logos/odoo.svg" },
+  { name: "Zendesk", src: "/logos/zendesk.svg" },
+  { name: "Zoho", src: "/logos/zoho.svg" },
+  { name: "ServiceNow", src: "/logos/servicenow.svg" },
+  { name: "Intercom", src: "/logos/intercom.svg" },
 ];
 
+function LogoRail({
+  items,
+  speed,
+  label,
+}: {
+  items: typeof logos;
+  speed: number;
+  label: string;
+}) {
+  return (
+    <Splide
+      aria-label={label}
+      extensions={{ AutoScroll }}
+      options={{
+        type: "loop",
+        drag: "free",
+        focus: "center",
+        autoWidth: true,
+        gap: "2rem",
+        arrows: false,
+        pagination: false,
+        autoScroll: {
+          speed,
+          pauseOnHover: true,
+          pauseOnFocus: true,
+        },
+        breakpoints: {
+          640: {
+            gap: "1.25rem",
+          },
+        },
+      }}
+      className="logo-wall mt-0"
+    >
+      {items.map((logo) => (
+        <SplideSlide
+          key={`${label}-${logo.name}`}
+          className="!flex !w-auto items-center justify-center"
+          title={`${logo.name} example`}
+        >
+          <Image
+            src={logo.src}
+            alt={logo.name}
+            width={140}
+            height={40}
+            className="h-7 w-auto max-w-[7.5rem] object-contain opacity-80 transition hover:opacity-100 sm:h-8 sm:max-w-[8.5rem]"
+          />
+        </SplideSlide>
+      ))}
+    </Splide>
+  );
+}
+
 export function LogoWall({
-  headline = "Teams building great software trust 3Guide to help their users succeed",
+  headline = "Works with the software your business already uses",
 }: {
   headline?: string;
 }) {
   return (
-    <section className="border-y border-slate-200/70 bg-canvas-deep py-14">
+    <section className="border-y border-slate-200/70 bg-canvas-deep py-14 sm:py-16">
       <Container>
-        <p className="text-center text-sm font-medium text-slate-500">
+        <h2 className="text-center text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
           {headline}
+        </h2>
+        <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed text-slate-500">
+          Capture workflows in the browser, whether it&apos;s your own product or
+          a business system your team uses every day.
         </p>
-        <div
-          data-stagger
-          className="mt-9 grid grid-cols-2 items-center gap-x-8 gap-y-8 sm:grid-cols-3 lg:grid-cols-6"
-        >
-          {logos.map((name) => (
-            <div
-              key={name}
-              className="flex items-center justify-center text-lg font-medium tracking-tight text-slate-400 grayscale transition hover:text-slate-600"
-              title="Placeholder — replace with a real customer logo"
-            >
-              {name}
-            </div>
-          ))}
+        <div className="mt-8 overflow-hidden sm:mt-9">
+          <LogoRail items={logos} speed={0.7} label="Software examples moving left" />
+          <p className="mt-5 text-center text-[10px] font-medium uppercase tracking-[0.18em] text-slate-400">
+            Drag to explore the tools your teams already use
+          </p>
         </div>
       </Container>
     </section>

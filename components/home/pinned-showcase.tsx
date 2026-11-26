@@ -26,7 +26,7 @@ const scenes = [
     step: "03",
     title: "It finds the parts of your UI that are hidden",
     body: "A reveal engine learns how your product opens up behind menus and dropdowns, so guides can point at things that aren't on screen yet.",
-    image: "/friction-img.png",
+    image: "/activation-img.png",
     alt: "The 3Guide friction analytics dashboard",
   },
 ];

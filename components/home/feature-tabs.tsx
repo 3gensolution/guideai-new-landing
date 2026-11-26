@@ -1,177 +1,80 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
 import {
-  BarChart3,
-  Bot,
-  MousePointerClick,
-  Presentation,
-} from "lucide-react";
-import {
-  ArrowLink,
-  CheckItem,
   Container,
   Section,
   SectionHeading,
 } from "@/components/marketing/primitives";
-import { cn } from "@/lib/utils";
 
-const tabs = [
+const formats = [
   {
-    key: "analytics",
-    label: "Analytics",
-    icon: BarChart3,
-    title: "Know exactly where customers give up",
-    description:
-      "See the step where people drop off, get a suggested fix, and find out whether it actually helped.",
-    bullets: [
-      "Spot drop-offs before they cost you customers",
-      "A suggested fix for every problem found",
-      "See the real impact of every change",
-    ],
-    image: "/friction-img.png",
-    imageAlt: "3Guide Analytics showing where users drop off",
-    href: "/analytics",
-    linkLabel: "Explore Analytics",
+    image: "/workflow-video.svg",
+    alt: "A polished workflow video with a play button over a software walkthrough",
+    title: "Workflow videos",
+    description: "Turn a recorded workflow into a clear video people can watch anywhere.",
   },
   {
-    key: "guidance",
-    label: "Guidance",
-    icon: MousePointerClick,
-    title: "Show users how, right inside your product",
-    description:
-      "Step-by-step walkthroughs, tips and announcements that appear on the real screen, at the moment people need them.",
-    bullets: [
-      "Get new users to their first win faster",
-      "Launch features people actually notice",
-      "Keeps working when your product changes",
-    ],
-    image: "/guidance-mode.gif",
-    imageAlt: "A 3Guide walkthrough highlighting each step on screen",
-    href: "/guides",
-    linkLabel: "Explore Guidance",
+    image: "/workflow-document.svg",
+    alt: "A step-by-step workflow document with numbered instructions",
+    title: "Step-by-step documents",
+    description: "Give people the exact steps, written clearly and ready to reuse.",
   },
   {
-    key: "assistant",
-    label: "AI Assistant",
-    icon: Bot,
-    title: "Let users skip the tutorial",
-    description:
-      "Users ask for what they want, and the assistant gets it done for them, from pulling up a report to completing a task.",
-    bullets: [
-      "Fewer support tickets",
-      "Faster results for busy users",
-      "Learn what your customers need most",
-    ],
-    image: "/assistant-mode.gif",
-    imageAlt: "The 3Guide AI Assistant completing a request",
-    href: "/assistant",
-    linkLabel: "Explore the AI Assistant",
-  },
-  {
-    key: "guide-pro",
-    label: "Guide Pro",
-    icon: Presentation,
-    title: "Demos that win customers and train teams",
-    description:
-      "Turn a quick recording of your product into an interactive demo for your website, your sales team, or staff training.",
-    bullets: [
-      "Capture more leads from your website",
-      "Onboard clients without live calls",
-      "One recording becomes a demo, a video and a guide",
-    ],
-    image: "/guide-pro-img.png",
-    imageAlt: "An interactive Guide Pro demo",
-    href: "/guide-pro",
-    linkLabel: "Explore Guide Pro",
+    image: "/help-center-preview.svg",
+    alt: "A searchable 3Guide Help Center with organized customer articles",
+    title: "Help Center",
+    description: "Bring videos, documents and interactive demos together in one place.",
   },
 ];
 
 export function FeatureTabs() {
-  const [active, setActive] = useState(0);
-  const tab = tabs[active];
-
   return (
     <Section id="platform" className="bg-canvas-deep">
       <Container className="px-6">
         <SectionHeading
-          eyebrow="What you get"
-          title="Four ways to get customers using your product"
-          description="Start with the one you need today. Add the others when you're ready."
+          eyebrow="ONE WORKFLOW. MANY WAYS TO LEARN."
+          title="The knowledge you capture. In every format you need."
+          description="Create once, then reuse the same workflow as an interactive demo, video, guide, help-center article or in-app hint."
           align="center"
         />
 
-        {/* Tab pills */}
-        <div
-          data-reveal
-          className="
-            mt-12
-            flex
-            gap-3
-            overflow-x-auto
-            overflow-y-hidden
-            px-4
-            py-4
-            pl-2
-            [scrollbar-width:none]
-            [-ms-overflow-style:none]
-            [&::-webkit-scrollbar]:hidden
-            lg:justify-center
-            lg:overflow-x-visible
-            lg:gap-4
-          "
-        >
-          {tabs.map((t, i) => (
-            <button
-              key={t.key}
-              type="button"
-              onClick={() => setActive(i)}
-              className={cn(
-                "inline-flex shrink-0 items-center gap-2 rounded-full px-6 py-3 text-base font-medium transition-all duration-300",
-                i === active
-                  ? "bg-purple-600 text-white shadow-lg shadow-purple-600/25"
-                  : "border-2 border-slate-200 bg-white text-slate-600 hover:border-purple-200 hover:bg-purple-50 hover:text-purple-700"
-              )}
-            >
-              <t.icon className="h-5 w-5" />
-              {t.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Active panel — keyed so it re-animates on change */}
-        <div
-          key={tab.key}
-          className="mt-12 grid items-center gap-10 duration-500 animate-in fade-in slide-in-from-bottom-4 lg:grid-cols-[1fr_1.35fr] lg:gap-16"
-        >
-          <div>
-            <h3 className="text-balance font-display text-sub font-semibold text-slate-900">
-              {tab.title}
-            </h3>
-            <p className="mt-5 text-pretty text-lg leading-relaxed text-slate-600">
-              {tab.description}
-            </p>
-            <ul className="mt-7 space-y-4">
-              {tab.bullets.map((b) => (
-                <CheckItem key={b}>{b}</CheckItem>
-              ))}
-            </ul>
-            <div className="mt-8">
-              <ArrowLink href={tab.href}>{tab.linkLabel}</ArrowLink>
-            </div>
-          </div>
-          <div className="overflow-hidden rounded-2xl border-2 border-purple-100 bg-white shadow-2xl shadow-purple-900/10">
-            <Image
-              src={tab.image}
-              alt={tab.imageAlt}
-              width={1400}
-              height={800}
-              className="h-auto w-full"
-            />
+        <div className="mt-14 grid items-start gap-12 lg:grid-cols-[1.35fr_0.9fr] lg:gap-8">
+          <FormatFigure format={formats[0]} />
+          <div className="grid gap-12">
+            <FormatFigure format={formats[1]} compact />
+            <FormatFigure format={formats[2]} compact />
           </div>
         </div>
       </Container>
     </Section>
+  );
+}
+
+function FormatFigure({
+  format,
+  compact = false,
+}: {
+  format: (typeof formats)[number];
+  compact?: boolean;
+}) {
+  return (
+    <figure>
+      <div className="overflow-hidden rounded-[1.75rem] border border-purple-100/80 bg-white shadow-2xl shadow-purple-900/10">
+        <Image
+          src={format.image}
+          alt={format.alt}
+          width={1400}
+          height={compact ? 620 : 820}
+          className="h-auto w-full"
+        />
+      </div>
+      <figcaption className={compact ? "mt-5 px-3" : "mt-6 px-3"}>
+        <h3 className="font-display text-2xl font-semibold text-slate-900">
+          {format.title}
+        </h3>
+        <p className="mt-2 max-w-xl text-base leading-relaxed text-slate-600">
+          {format.description}
+        </p>
+      </figcaption>
+    </figure>
   );
 }

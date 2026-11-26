@@ -13,21 +13,10 @@ const navigation = {
     { name: "Guidance", href: "/guides" },
     { name: "AI Assistant", href: "/assistant" },
     { name: "Guide Pro", href: "/guide-pro" },
+    // { name: "Help Center", href: "/docs" },
     { name: "Guide Studio", href: "/studio" },
     { name: "Support Desk", href: "/support-desk" },
     { name: "Pricing", href: "/pricing" },
-  ],
-  solutions: [
-    { name: "User Onboarding", href: "/use-cases/user-onboarding" },
-    {
-      name: "Support Ticket Reduction",
-      href: "/use-cases/support-ticket-reduction",
-    },
-    {
-      name: "Client & Employee Training",
-      href: "/use-cases/client-and-employee-training",
-    },
-    { name: "Documentation", href: "/docs" },
   ],
   company: [
     { name: "Contact", href: "mailto:info@3guideai.com" },
@@ -60,7 +49,7 @@ export function Footer() {
 
         <div className="mx-auto max-w-7xl px-6 py-20 sm:py-24 lg:px-8 lg:py-28">
           <h2 className="mx-auto max-w-4xl text-center text-4xl font-medium leading-[1.05] tracking-normal text-slate-100 sm:text-5xl lg:text-6xl">
-            Together, we can make product adoption feel effortless.
+            Make software easier to learn, for everyone who uses it.
           </h2>
 
           <div className="mt-20 grid gap-12 lg:grid-cols-[1.15fr_2fr] lg:gap-20">
@@ -78,8 +67,8 @@ export function Footer() {
                 </span>
               </Link>
               <p className="mt-6 text-base font-medium leading-relaxed text-slate-300">
-                The digital adoption agent. See where users struggle, teach
-                them in the product, do it for them, and prove it worked.
+                Create reusable demos, training materials, documentation and
+                in-app guidance for the people who use your software.
               </p>
               <Link
                 href="mailto:info@3guideai.com"
@@ -93,14 +82,14 @@ export function Footer() {
                   href={DASHBOARD_URL}
                   className="inline-flex items-center justify-center rounded-md bg-purple-600 px-6 py-4 text-base font-medium text-white shadow-lg shadow-purple-950/30 transition hover:bg-purple-500"
                 >
-                  Get started
+                  Start free
                 </Link>
                 <button
                   type="button"
                   onClick={() => setContactOpen(true)}
                   className="inline-flex items-center justify-center rounded-md border border-purple-200/70 px-6 py-4 text-base font-medium text-slate-100 transition hover:border-white hover:bg-white hover:text-purple-700"
                 >
-                  Request a demo
+                  Book a demo
                 </button>
               </div>
             </div>
@@ -110,21 +99,6 @@ export function Footer() {
                 <h3 className="text-sm font-medium text-slate-300">Product</h3>
                 <ul className="mt-5 space-y-4">
                   {navigation.product.map((item) => (
-                    <li key={item.name}>
-                      <Link
-                        href={item.href}
-                        className="text-base font-semibold text-slate-400 transition hover:text-white"
-                      >
-                        {item.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-sm font-medium text-slate-300">Solutions</h3>
-                <ul className="mt-5 space-y-4">
-                  {navigation.solutions.map((item) => (
                     <li key={item.name}>
                       <Link
                         href={item.href}

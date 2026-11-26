@@ -5,16 +5,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
-  BarChart3,
   Bot,
   ChevronDown,
-  GraduationCap,
   Menu,
-  MessageCircleQuestion,
-  Presentation,
-  Rocket,
-  Sparkles,
-  TicketX,
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -53,75 +46,8 @@ interface MenuDef {
   };
 }
 
-/* Use-case-first IA: Solutions leads (outcomes), Product second (capabilities). */
-const menus: Record<"solutions" | "product", MenuDef> = {
-  solutions: {
-    label: "Solutions",
-    intro: "Start from the outcome you're after. 3Guide maps to it.",
-    columns: [
-      {
-        heading: "By use case",
-        items: [
-          {
-            name: "User Onboarding",
-            description: "Turn signups into activated users.",
-            href: "/use-cases/user-onboarding",
-            icon: Rocket,
-          },
-          {
-            name: "Support Deflection",
-            description: "Answer how-do-I before it's a ticket.",
-            href: "/use-cases/support-ticket-reduction",
-            icon: TicketX,
-          },
-          {
-            name: "Feature Adoption",
-            description: "Launch features contextually, in-app.",
-            href: "/use-cases/user-onboarding",
-            icon: Sparkles,
-          },
-          {
-            name: "Client & Employee Training",
-            description: "Teach people where the work happens.",
-            href: "/use-cases/client-and-employee-training",
-            icon: GraduationCap,
-          },
-        ],
-      },
-      {
-        heading: "By outcome",
-        items: [
-          {
-            name: "Find where users struggle",
-            description: "Problems detected and ranked for you.",
-            href: "/analytics",
-            icon: BarChart3,
-          },
-          {
-            name: "Capture leads with demos",
-            description: "Interactive demos on your site.",
-            href: "/guide-pro",
-            icon: Presentation,
-          },
-          {
-            name: "Let users skip the tutorial",
-            description: "The AI Assistant just does it.",
-            href: "/assistant",
-            icon: MessageCircleQuestion,
-          },
-        ],
-      },
-    ],
-    feature: {
-      eyebrow: "How it fits together",
-      title: "From first demo to fully adopted",
-      description:
-        "How the four products move customers from first visit to loyal user.",
-      href: "/#together",
-      image: "/guidance.png",
-      imageAlt: "A guided walkthrough running live in a product",
-    },
-  },
+/* Product is the single primary dropdown, with simple links beside it. */
+const menus: Record<"product", MenuDef> = {
   product: {
     label: "Product",
     intro: "Four products. Use one, or all four.",

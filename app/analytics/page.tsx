@@ -97,7 +97,7 @@ export default function AnalyticsPage() {
       >
         <div className="mx-auto mt-16 max-w-5xl overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/40">
           <Image
-            src="/friction-img.png"
+            src="/activation-img.png"
             alt="3Guide Analytics showing where users drop off"
             width={1600}
             height={860}

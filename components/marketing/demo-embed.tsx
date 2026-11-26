@@ -32,7 +32,7 @@ export function DemoEmbed() {
           }}
         >
           <p className="max-w-[80%] px-6 text-center text-xl font-medium leading-snug text-white sm:text-3xl">
-            Take a tour of Product Tour
+            See how 3Guide turns a workflow into a guide
           </p>
           <span className="inline-flex items-center gap-2 rounded-full bg-purple-600 px-8 py-4 text-base font-medium uppercase tracking-wider text-white shadow-lg shadow-purple-950/30 transition group-hover:scale-105 group-hover:bg-purple-500">
             <Play className="h-5 w-5 fill-current" />

@@ -4,26 +4,11 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import {
-  BarChart3,
-  FileText,
-  MessageCircle,
-  MonitorPlay,
-  Sparkles,
-} from "lucide-react";
 import { ContactFormDialog } from "@/components/contact-form-dialog";
 import { DemoEmbed } from "@/components/marketing/demo-embed";
 import { Container } from "@/components/marketing/primitives";
 import { HeroStreaks } from "@/components/marketing/hero-streaks";
 import { DASHBOARD_URL } from "@/lib/site";
-
-const capabilities = [
-  { label: "Guidance", href: "/guides", icon: Sparkles },
-  { label: "Ask 3Guide", href: "/assistant", icon: MessageCircle },
-  { label: "Guide Pro", href: "/guide-pro", icon: MonitorPlay },
-  { label: "Documentation", href: "/docs", icon: FileText },
-  { label: "Analytics", href: "/analytics", icon: BarChart3 },
-];
 
 export function HomeHero() {
   const [contactOpen, setContactOpen] = useState(false);
@@ -57,12 +42,6 @@ export function HomeHero() {
             { opacity: 0, y: 18 },
             { opacity: 1, y: 0, duration: 0.6, stagger: 0.09 },
             "-=0.5"
-          )
-          .fromTo(
-            "[data-hero='rating']",
-            { opacity: 0 },
-            { opacity: 1, duration: 0.7 },
-            "-=0.35"
           )
           .fromTo(
             "[data-hero='stage']",
@@ -104,12 +83,12 @@ export function HomeHero() {
           <h1 className="font-display mt-7 text-display text-white">
             <span className="block overflow-hidden pb-[0.1em]">
               <span data-hero="line" className="block text-balance text-[#f0c9a0]">
-                Software should teach itself.
+                Transform how people learn
               </span>
             </span>
             <span className="block overflow-hidden pb-[0.1em]">
               <span data-hero="line" className="block text-balance">
-                3Guide makes that possible.
+                and adopt software.
               </span>
             </span>
           </h1>
@@ -118,11 +97,9 @@ export function HomeHero() {
             data-hero="sub"
             className="mx-auto mt-8 max-w-2xl text-pretty text-lead text-slate-300"
           >
-            3Guide is the intelligence layer for software adoption. It
-            understands what users are trying to do, guides them step by step,
-            answers questions in context, turns workflows into reusable
-            documentation and product demos with Guide Pro, and reveals where
-            adoption breaks down through analytics.
+            Create engaging training content and interactive product
+            experiences. Accelerate onboarding with AI agents that guide users
+            and help them complete tasks directly within your software.
           </p>
 
           <div
@@ -145,23 +122,6 @@ export function HomeHero() {
             </button>
           </div>
 
-          {/* What 3Guide does, one chip per capability. */}
-          <ul
-            data-hero="rating"
-            className="mt-12 flex flex-wrap items-center justify-center gap-3"
-          >
-            {capabilities.map((c) => (
-              <li key={c.label}>
-                <Link
-                  href={c.href}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-white/35 hover:bg-white/10 hover:text-white"
-                >
-                  <c.icon className="h-4 w-4 text-[#f0c9a0]" />
-                  {c.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
         </div>
       </Container>
 

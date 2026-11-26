@@ -28,10 +28,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.3guideai.com'),
   title: {
-    default: '3Guide (3GuideAI) - Digital Adoption Agent',
+    default: '3Guide (3GuideAI) - Teach software by doing',
     template: '%s | 3Guide',
   },
-  description: 'The digital adoption agent. See where users struggle, teach them inside your product, do tasks for them with an AI assistant, and sell and train with interactive demos. Then prove every fix worked.',
+  description: 'Create interactive demos, training videos, reusable guides, documentation and in-app help for the people who use your software.',
   generator: '3gensolution team',
   applicationName: '3Guide',
   keywords: [
@@ -51,7 +51,9 @@ export const metadata: Metadata = {
     'B2B SaaS onboarding',
     'product tours',
     'user engagement',
-    'digital adoption agent',
+    'software training',
+    'interactive product demos',
+    'in-app guidance',
     'digital adoption platform',
     'interactive walkthroughs',
   ],
@@ -63,21 +65,21 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://www.3guideai.com',
     siteName: '3Guide',
-    title: '3Guide - Digital Adoption Agent',
-    description: 'The digital adoption agent. See where users struggle, teach them inside your product, do tasks for them with an AI assistant, and sell and train with interactive demos. Then prove every fix worked.',
+    title: '3Guide - Teach software by doing',
+    description: 'Create interactive demos, training videos, reusable guides, documentation and in-app help for the people who use your software.',
     images: [
       {
         url: '/apple-icon.png',
         width: 1200,
         height: 630,
-        alt: '3Guide - Digital Adoption Agent',
+        alt: '3Guide - Teach software by doing',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: '3Guide - Digital Adoption Agent',
-    description: 'The digital adoption agent. See where users struggle, teach them inside your product, do tasks for them with an AI assistant, and sell and train with interactive demos. Then prove every fix worked.',
+    title: '3Guide - Teach software by doing',
+    description: 'Create interactive demos, training videos, reusable guides, documentation and in-app help for the people who use your software.',
     images: ['/apple-icon.png'],
   },
   robots: {

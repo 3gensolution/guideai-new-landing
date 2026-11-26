@@ -6,12 +6,13 @@ import { AdoptionLoop } from "@/components/home/adoption-loop";
 import { ProblemSection, WhoItsFor } from "@/components/home/sections";
 import { FaqSection } from "@/components/marketing/faq";
 import { CtaBanner } from "@/components/marketing/cta-banner";
+import { LogoWall } from "@/components/marketing/logo-wall";
 
 const faqItems = [
   {
     question: "What does 3Guide do for my business?",
     answer:
-      "It gets more of your customers and staff actually using your software. People who would have got stuck are shown how, or have the task done for them. You see where people struggle and whether your fixes worked. And your product can sell itself through interactive demos.",
+      "It turns the way your software works into interactive demos, training videos, reusable guides, documentation and in-app help for customers and employees.",
   },
   {
     question: "Do we need developers?",
@@ -21,12 +22,12 @@ const faqItems = [
   {
     question: "Do we have to use all four products?",
     answer:
-      "No. Each one works on its own, and every one is on the Free plan. Start with the problem you have today and add the others when you're ready.",
+      "No. Start with the format or problem you have today—demos, training, in-app guidance, knowledge or analytics—and add the others when you are ready.",
   },
   {
     question: "How is 3Guide different from other tools?",
     answer:
-      "Most tools do one job: an analytics tool shows where people drop off, a tour tool shows them around. 3Guide does both, and closes the loop. It spots the problem, helps fix it, and shows you whether the fix worked.",
+      "3Guide connects the learning experience: capture a workflow once, reuse it as a demo or document, guide people inside the product, and see where they still need help.",
   },
 ];
 
@@ -64,7 +65,7 @@ const jsonLd = {
   alternateName: ["3GuideAI", "3guideai", "GuideAI", "Guide AI"],
   applicationCategory: "BusinessApplication",
   description:
-    "Digital adoption agent. Find where users struggle with product analytics, teach them with self-healing in-app guides, do tasks for them with an AI assistant, and sell and train with interactive demos — then prove each fix worked with a holdout group.",
+    "Software learning platform for interactive demos, workforce training, reusable documentation, in-app guidance and product analytics.",
   url: "https://www.3guideai.com",
   operatingSystem: "Web",
   offers: {
@@ -76,13 +77,13 @@ const jsonLd = {
   provider: { "@id": "https://www.3guideai.com/#organization" },
   sameAs: SAME_AS,
   featureList: [
-    "Product analytics: funnels, retention, paths, web analytics",
-    "Session replay, error tracking, feature flags and experiments",
-    "Automatic problem detection with holdout-tested fixes",
-    "Self-healing in-app guides, help hints and announcements",
-    "AI assistant that calls your APIs and acts on the page",
-    "Interactive product demos with lead capture and SOP export",
-    "Browser extension for third-party apps",
+    "Interactive product demos and workflow recording",
+    "Training videos, reusable guides and documentation",
+    "Knowledge bases and help centers for software workflows",
+    "In-app guides, help hints and announcements",
+    "AI assistant for contextual help and task completion",
+    "Product analytics, session replay and friction insights",
+    "Browser-based capture for software your team already uses",
   ],
 }; 
 
@@ -105,11 +106,15 @@ export default function Home() {
         <Header />
         <HomeHero />
         <ProblemSection />
+        <LogoWall />
         <FeatureTabs />
         <AdoptionLoop />
         <WhoItsFor />
         <FaqSection items={faqItems} />
-        <CtaBanner />
+        <CtaBanner
+          title="Make software easier to learn, for everyone who uses it."
+          description="Create reusable training, guides and demos for the people who use your software."
+        />
         <Footer />
       </main>
     </>
