@@ -11,7 +11,7 @@ const csp = [
   "img-src 'self' data: blob: https://cdn.3guideai.com https://res.cloudinary.com https://drive.google.com https://*.calendly.com",
   // Soniox: the widget's live voice streams the mic and the spoken reply
   // straight to these sockets.
-  "connect-src 'self' https://api.3guideai.com https://cdn.3guideai.com https://dashboard.3guideai.com https://api-bdc.net https://va.vercel-scripts.com https://vitals.vercel-insights.com https://calendly.com https://*.calendly.com wss://stt-rt.soniox.com wss://tts-rt.soniox.com",
+  "connect-src 'self' https://api.3guideai.com https://cdn.3guideai.com https://dashboard.3guideai.com https://api-bdc.net https://va.vercel-scripts.com https://vitals.vercel-insights.com https://calendly.com https://*.calendly.com wss://cdn.3guideai.com wss://api.3guideai.com wss://stt-rt.soniox.com wss://tts-rt.soniox.com",
   // Spoken walkthrough steps play from blob: URLs.
   "media-src 'self' blob: data:",
   "frame-src 'self' https://demo.3guideai.com https://www.youtube.com https://drive.google.com https://calendly.com https://*.calendly.com",
