@@ -77,7 +77,7 @@ export function HomeHero() {
             data-hero="sub"
             className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-[#e8a56d]"
           >
-            The digital adoption agent
+            The AI training software
           </p>
 
           <h1 className="font-display mt-7 text-display text-white">
