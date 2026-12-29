@@ -158,6 +158,17 @@ function isFreePlan(plan: SubscriptionPlan): boolean {
   return plan.localized_price_minor === 0 && !plan.contact_sales;
 }
 
+/** True only for the credit-based Pay-As-You-Go plan. */
+function isPaygPlan(plan: SubscriptionPlan): boolean {
+  return plan.monthly_credits === 0 && plan.credit_price_cents_per_1000 > 0;
+}
+
+/** The Nigerian PAYG minimum required payment, converted to NGN minor units. */
+function paygMinimumMinor(plan: SubscriptionPlan): number {
+  if (plan.currency === "NGN") return 2_713 * 10 ** plan.currency_minor_units;
+  return plan.min_topup_cents * (plan.exchange_rate || 1);
+}
+
 /**
  * Format a price expressed in the currency's minor units (e.g. cents) using the
  * plan's own currency + minor-unit metadata. No currency is hardcoded — the code,
@@ -237,6 +248,9 @@ const comparisonRows: {
   {
     label: "Price",
     render: (p) => {
+      if (isPaygPlan(p)) {
+        return `Minimum required: ${formatMinorPrice(p, paygMinimumMinor(p))}`;
+      }
       if (p.contact_sales) {
         return p.min_topup_cents > 0
           ? `From ${formatMinorPrice(p, p.min_topup_cents * (p.exchange_rate || 1))}`
@@ -405,9 +419,7 @@ export default function PricingPage() {
                 const rate = creditRateLabel(plan.credit_rate_multiplier);
                 /* PAYG has no monthly allowance — it sells credits outright,
                    so its credits block reads as "what the top-up buys". */
-                const isPayg =
-                  plan.monthly_credits === 0 &&
-                  plan.credit_price_cents_per_1000 > 0;
+                const isPayg = isPaygPlan(plan);
                 return (
                   <div
                     key={plan.id}
@@ -436,7 +448,16 @@ export default function PricingPage() {
 
                       {/* Price */}
                       <div className="mt-6">
-                        {plan.contact_sales ? (
+                        {isPayg ? (
+                          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                            <span className="text-2xl font-semibold tracking-tight text-slate-900 xl:text-3xl">
+                              {formatMinorPrice(plan, paygMinimumMinor(plan))}
+                            </span>
+                            <span className="text-sm text-slate-500">
+                              minimum required
+                            </span>
+                          </div>
+                        ) : plan.contact_sales ? (
                           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                             <span className="text-2xl font-semibold tracking-tight text-slate-900 xl:text-3xl">
                               Custom
@@ -501,7 +522,7 @@ export default function PricingPage() {
                           {isPayg
                             ? `credits for ${formatMinorPrice(
                                 plan,
-                                plan.min_topup_cents * (plan.exchange_rate || 1),
+                                paygMinimumMinor(plan),
                               )} — top up any time`
                             : "credits every month"}
                         </div>
